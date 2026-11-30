@@ -7,7 +7,7 @@
 #' fit = sampler(model = mod, data = data_file)
 #' fit
 #'
-tinystan_model = function(
+tinystan_model <- function(
   lib,
   stanc_args = NULL,
   make_args = NULL,
@@ -43,7 +43,7 @@ tinystan_model = function(
   sep <- .C("tinystan_separator_char_R", sep = raw(1), PACKAGE = lib_name)$sep
   sep <- rawToChar(sep)
 
-  api_ver = .C(
+  api_ver <- .C(
     "tinystan_api_version",
     major = integer(1),
     minor = integer(1),
@@ -52,7 +52,7 @@ tinystan_model = function(
   )
 
   if (api_ver$major != current_version_list$major) {
-    msg = paste0(
+    msg <- paste0(
       "Incompatible TinyStan API version. Expected ",
       paste(current_version_list, collapse = "."),
       " but found ",
@@ -64,7 +64,7 @@ tinystan_model = function(
     api_ver$minor != current_version_list$minor ||
       api_ver$patch != current_version_list$patch
   ) {
-    msg = paste0(
+    msg <- paste0(
       "TinyStan API version mismatch. Expected ",
       paste(current_version_list, collapse = "."),
       " but found ",
@@ -94,7 +94,7 @@ print.tinystan_model <- function(model, ...) {
 }
 
 #'@export
-api_version = function(stan_model) {
+api_version <- function(stan_model) {
   .C(
     "tinystan_api_version",
     major = integer(1),
@@ -105,7 +105,7 @@ api_version = function(stan_model) {
 }
 
 #'@export
-stan_version = function(stan_model) {
+stan_version <- function(stan_model) {
   .C(
     "tinystan_stan_version",
     major = integer(1),
@@ -116,7 +116,7 @@ stan_version = function(stan_model) {
 }
 
 #' @noRd
-with_model = function(model, data, seed, block) {
+with_model <- function(model, data, seed, block) {
   ffi_ret <- .C(
     "tinystan_create_model_R",
     model_ptr = raw(8),
@@ -148,7 +148,7 @@ get_parameter_names <- function(...) {
 }
 
 #' @noRd
-get_parameter_names.tinystan_model = function(model, model_ptr) {
+get_parameter_names.tinystan_model <- function(model, model_ptr) {
   param_names_raw <- .C(
     "tinystan_model_param_names_R",
     as.raw(model_ptr),
@@ -168,7 +168,7 @@ get_free_params <- function(...) {
 
 
 #' @noRd
-get_free_params.tinystan_model = function(model, model_ptr) {
+get_free_params.tinystan_model <- function(model, model_ptr) {
   .C(
     "tinystan_model_num_free_params_R",
     as.raw(model_ptr),
@@ -178,7 +178,7 @@ get_free_params.tinystan_model = function(model, model_ptr) {
 }
 
 #' @noRd
-encode_inits = function(model, inits) {
+encode_inits <- function(model, inits) {
   if (is.null(inits)) {
     return(as.character(""))
   }
@@ -208,7 +208,7 @@ sampler <- function(...) {
 #' mod <- tinystan_model(system.file('bernoulli.stan', package = 'tinystan'))
 #' fit = sampler(model = mod, data = data_file)
 #' fit
-sampler.tinystan_model = function(
+sampler.tinystan_model <- function(
   model,
   data = "",
   num_chains = 4,
@@ -380,7 +380,7 @@ pathfinder <- function(...) {
 #' @title Generic function `pathfinder`
 #' @description Run Stan's pathfinder algorithm
 #' @export
-pathfinder.tinystan_model = function(
+pathfinder.tinystan_model <- function(
   model,
   data = "",
   num_paths = 4,
@@ -476,7 +476,7 @@ optimizer <- function(...) {
 #' @title Generic function `optimizer`
 #' @description Run Stan's Optimization algorithms
 #' @export
-optimizer.tinystan_model = function(
+optimizer.tinystan_model <- function(
   model,
   data = "",
   init = NULL,
@@ -544,7 +544,7 @@ laplace_sampler <- function(...) {
 #' @title Generic function `laplace_sampler`
 #' @description Run Stan's Laplace approximation algorithm
 #' @export
-laplace_sampler.tinystan_model = function(
+laplace_sampler.tinystan_model <- function(
   model,
   mode,
   data = "",

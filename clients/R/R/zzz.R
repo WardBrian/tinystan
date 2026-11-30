@@ -1,4 +1,4 @@
-HMC_SAMPLER_VARIABLES = c(
+HMC_SAMPLER_VARIABLES <- c(
   "lp__",
   "accept_stat__",
   "stepsize__",
@@ -8,11 +8,11 @@ HMC_SAMPLER_VARIABLES = c(
   "energy__"
 )
 
-PATHFINDER_VARIABLES = c("lp_approx__", "lp__", "path__")
+PATHFINDER_VARIABLES <- c("lp_approx__", "lp__", "path__")
 
-OPTIMIZATION_VARIABLES = c("lp__", "converged__")
+OPTIMIZATION_VARIABLES <- c("lp__", "converged__")
 
-LAPLACE_VARIABLES = c("log_p__", "log_g__")
+LAPLACE_VARIABLES <- c("log_p__", "log_g__")
 
 #' @title Enumeration `HMCMetric`
 #' @description Choices of metric for HMC. Can select from `$UNIT`, `$DENSE`, and `$DIAGONAL`.

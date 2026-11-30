@@ -72,7 +72,7 @@ def test_seed(bernoulli_model):
         seed=123,
     )
     out2 = bernoulli_model.laplace_sample(
-        np.array([BERNOULLI_MODE['theta']]),
+        np.array([BERNOULLI_MODE["theta"]]),
         BERNOULLI_DATA,
         seed=123,
     )

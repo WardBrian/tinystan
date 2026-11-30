@@ -359,7 +359,7 @@ test_that("bad initial metric handled properly", {
     "not positive definite"
   )
 
-  metric = array(0, c(3, 3, 2))
+  metric <- array(0, c(3, 3, 2))
   metric[,, 1] <- 1e+20
   metric[,, 2] <- diag(3)
   expect_error(
