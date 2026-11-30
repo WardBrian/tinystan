@@ -104,8 +104,8 @@ inline Eigen::VectorXd unconstrain_parameters(const TinyStanModel &tmodel,
       model.transform_inits(*json_theta_hat, theta_unc, &msg);
 
     } else if (theta != nullptr) {
-      Eigen::VectorXd theta_hat_constr_vec
-          = Eigen::Map<const Eigen::VectorXd>(theta, tmodel.num_params);
+      Eigen::VectorXd theta_hat_constr_vec = Eigen::Map<const Eigen::VectorXd>(
+          theta, tmodel.num_req_constrained_params);
       model.unconstrain_array(theta_hat_constr_vec, theta_unc, &msg);
     } else {
       throw std::runtime_error("No initial value provided");
